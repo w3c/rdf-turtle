@@ -2156,11 +2156,13 @@
       </tr>
       <tr id="handle-tripleTerm"                      ><td            ><a class="type tripleTerm"   href="#grammar-production-tripleTerm"                      >tripleTerm                      </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-triple-term">  triple term  </a></td>
         <td>
+          Record |curSubject| and |curPredicate| before matching the triple term.
           The <a data-cite="RDF12-CONCEPTS#dfn-triple-term">triple term</a>
           is composed of the terms constructed from
           the <a href="#grammar-production-ttSubject"><code>ttSubject</code></a>,
-          <a href="#grammar-production-predicate"><code>predicate</code></a>, and
+          <a href="#grammar-production-verb"><code>verb</code></a>, and
           <a href="#grammar-production-ttObject"><code>ttObject</code></a> productions.
+          Restore |curSubject| and |curPredicate| after constructing the triple term.
         </td>
       </tr>
       <tr id="handle-reifiedTriple"                   ><td            ><a class="type reifiedTriple" href="#grammar-production-reifiedTriple"                  >reifiedTriple                   </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-iri">IRI</a> | <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank node</a></td>
@@ -2231,7 +2233,8 @@
       eval/index.html#turtle12-rt-07,
       eval/index.html#turtle12-rt-08">
       Beginning the <a href="#grammar-production-reifiedTriple"><code>reifiedTriple</code></a> production
-      records the |curTripleTerm|.
+      records |curSubject|, |curPredicate|, |curTripleTerm| and |curReifier|,
+      then clears |curReifier|.
       A new <a href="#grammar-production-tripleTerm"><code>tripleTerm</code></a> instance |curTripleTerm|
       is created using the
       <a href="#grammar-production-rtSubject"><code>rtSubject</code></a>,
@@ -2240,10 +2243,10 @@
 
       Finishing the <a href="#grammar-production-reifiedTriple"><code>reifiedTriple</code></a> production,
       if the |curReifier| is not set, it is assigned a fresh RDF <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank node</a>;
-      it next yields the RDF triple |curReifier| <code>rdf:reifies</code> |curTripleTerm|,
-      and then restores the recorded value of the |curTripleTerm|.
+      it next yields the RDF triple |curReifier| <code>rdf:reifies</code> |curTripleTerm|.
       The node produced by matching <a href="#grammar-production-reifiedTriple"><code>reifiedTriple</code></a>
-      is the |curReifier|.</p>
+      is the current value of |curReifier|.
+      Restore the recorded values of |curSubject|, |curPredicate|, |curTripleTerm| and |curReifier|.</p>
 
     <h4 id="annotation" style="padding-bottom:0; margin-bottom:0;"><span>Annotations</span></h4>
 
@@ -2741,6 +2744,7 @@
     <li>Clarify that 
       <a data-cite="I18N-GLOSSARY#dfn-surrogate" class="lint-ignore">Unicode surrogates</a> 
       are not legal in Turtle documents, nor as the value of a Unicode escape sequence.</li>
+    <li>Clarified how <a href="#handle-tripleTerm">triple terms</a> and <a href="#reifiedTriple">reified triples</a> preserve parser state.</li>
     <li>Added <a href="#sec-version"></a> and parser
       state and productions to announce the RDF version
       associated with the input document.
