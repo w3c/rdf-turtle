@@ -2335,10 +2335,14 @@
       ../../rdf11/rdf-turtle/index.html#nested_collection,
       ../../rdf11/rdf-turtle/index.html#blankNodePropertyList_containing_collection">
       Beginning the <a href="#grammar-production-collection"><code>collection</code></a> production records the |curSubject| and |curPredicate|.
-      Each <a href="#grammar-production-object"><code>object</code></a> in the <a href="#grammar-production-collection"><code>collection</code></a> production has |curSubject| set to a novel <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank node</a> |B| and |curPredicate| set to <code>rdf:first</code>.
-      For each object <var>object<sub>n</sub></var> after the first produces a triple:<span class="ntriple"><var>object<sub>n-1</sub></var> <code>rdf:rest</code> <var>object<sub>n</sub></var> .</span>
-      Finishing the <a href="#grammar-production-collection"><code>collection</code></a> production creates an additional triple <span class="ntriple"><code>curSubject rdf:rest rdf:nil</code> .</span> and restores the |curSubject| and |curPredicate|
-      The node produced by matching <a href="#grammar-production-collection"><code>collection</code></a> is the first blank node |B| for non-empty lists and <code>rdf:nil</code> for empty lists.
+      For each <a href="#grammar-production-object"><code>object</code></a>, set |curSubject| to a fresh
+      <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank node</a> and |curPredicate| to <code>rdf:first</code>.
+      For each object after the first, emit an <code>rdf:rest</code> triple
+      from the preceding list node to the new list node.
+      After the last object, emit <span class="ntriple">|curSubject| <code>rdf:rest rdf:nil</code> .</span>
+      The collection yields the first blank node.
+      An empty collection yields <code>rdf:nil</code> and produces no triples.
+      In either case, restore the recorded values of |curSubject| and |curPredicate|.
     </p>
   </section>
 
@@ -2735,6 +2739,7 @@
     <li>Added <a href="#triple-terms" class="sectionRef"></a>, <a href="#reifying-triples" class="sectionRef"></a>,
       and <a href="#annotation-syntax" class="sectionRef"></a>
       for representing <a data-cite="RDF12-CONCEPTS#dfn-triple-term">triple terms</a> in Turtle.</li>
+    <li>Corrected the <a href="#collection">collection constructor</a> to link list nodes with <code>rdf:rest</code>.</li>
     <li>Changes the `LANGTAG` terminal production to
       <a href="#grammar-production-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a> to include
       an optional <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>.</li>
