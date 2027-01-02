@@ -1784,8 +1784,8 @@
           <code class="grammar-literal">base</code>, nor <code class="grammar-literal">version</code>
           are <a data-cite="?LANG-SUBTAG-REGISTRY#">registered language subtags</a>.
           This specification does not define whether a quoted literal
-          followed by either of these tokens (e.g., <code>"A"@base</code>)
-          is in the Turtle language.
+          followed by any of these tokens (e.g., <code>"A"@base</code>)
+          is valid Turtle.
         </li>
       </ol>
     </div>
@@ -2743,14 +2743,11 @@
       are not legal in Turtle documents, nor as the value of a Unicode escape sequence.</li>
     <li>Added <a href="#sec-version"></a> and parser
       state and productions to announce the RDF version
-      associated with the input document.
-      Note that this also includes a provision that `@version` does not match
-      <a href="#grammar-production-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a>;
-      the previous version of the grammar would allow such a match,
-      but would result in a literal with an ill-formed language tag according to [[BCP47]], and form an invalid literal.</li>
+      associated with the input document.</li>
     <li>Added the optional <code>profile</code> media type parameter
       to allow clients and servers to convey additional profile information
       for Turtle representations without changing their semantics.</li>
+    <li>Clarified the <a href="#sec-grammar-grammar">grammar note</a> on <code>@prefix</code>, <code>@base</code> and <code>@version</code> after quoted literals.</li>
     <li>Update media registration now that UTF-8 can be required for text/.</li>
   </ul>
 </section>
