@@ -679,9 +679,9 @@
               and an optionally signed integer exponent.
               The exponent matches the regular expression "<code>[+-]?[0-9]+</code>"
               and the mantissa matches one of these regular expressions:
-              "<code>[+-]?[0-9]+\.[0-9]+</code>",
+              "<code>[+-]?[0-9]+\.[0-9]*</code>",
               "<code>[+-]?\.[0-9]+</code>",
-              or "<code>[+-]?[0-9]</code>".</td>
+              or "<code>[+-]?[0-9]+</code>".</td>
           </tr>
         </tbody>
       </table>
@@ -2728,6 +2728,7 @@
 
   <p>More specifically, the following changes have been made:</p>
   <ul>
+    <li>Corrected the mantissa patterns in <a href="#abbrev">Numbers</a> to match the <code>DOUBLE</code> production.</li>
     <li>Update informative restrictions on included characters for `STRING_LITERAL_QUOTE`
       and `STRING_LITERAL_SINGLE_QUOTE`.</li>
     <li>Separated <a href="#security"></a> from <a href="#sec-mediaReg"></a>
