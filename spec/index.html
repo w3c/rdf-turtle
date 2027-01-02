@@ -107,7 +107,7 @@
   <p>This document defines a textual syntax for RDF called Turtle
     that allows an <a data-cite="RDF12-CONCEPTS#dfn-rdf-graph">RDF graph</a> to be completely written in a compact and
     natural text form, with abbreviations for common usage patterns and
-    datatypes.  Turtle provides levels of compatibility with the
+    datatypes. Turtle provides levels of compatibility with the
     N-Triples [[RDF12-N-TRIPLES]]
     format as well as the triple pattern syntax of
     [[[SPARQL12-QUERY]]] W3C Recommendation.</p>
@@ -208,7 +208,7 @@
   <h2>Turtle Language</h2>
   <p>A <a>Turtle document</a> allows writing down an <a data-cite="RDF12-CONCEPTS#dfn-rdf-graph">RDF graph</a> in a compact textual form.
     An <a data-cite="RDF12-CONCEPTS#dfn-rdf-graph">RDF graph</a> is made up of <a data-cite="RDF12-CONCEPTS#dfn-rdf-triple">triples</a>
-    consisting of a subject, predicate and object.</p>
+    consisting of a subject, predicate, and object.</p>
   <p>Comments may follow a <a href="#cp-number-sign"><code title="number sign">#</code></a> that is not part of
     another lexical token, and continue to the end of the line.</p>
 
@@ -280,7 +280,7 @@
       Thus, the <a href="#cp-comma"><code title="comma">,</code></a> is used to repeat the subject and predicate
       of triples that only differ in the object <a data-cite="RDF12-CONCEPTS#dfn-rdf-term">RDF term</a>.</p>
 
-    <p>These two examples  are equivalent ways of writing Spiderman's name in two languages.<p>
+    <p>These two examples are equivalent ways of writing Spiderman's name in two languages.</p>
 
     <pre id="ex-object-list"
          class="example turtle" data-transform="updateExample"
@@ -354,7 +354,7 @@
 
     <pre id="ex-http-version-12-response"
          class="example http" data-transform="updateExample"
-         title="HTTP response announcing Turtle version 1.2 response">
+         title="HTTP response announcing a Turtle version 1.2 response">
       <!--
       HTTP/1.1 200 OK
       Content-Type: text/turtle; version=1.2
@@ -368,9 +368,9 @@
       or <a href="#grammar-production-version"><code>@version</code></a>
       directives early in the document.
       This allows parsers that do not support these features to detect
-      their possible presence early on, and potentially 
+      their possible presence early on, and potentially
       inform the user, giving them an opportunity to stop the job
-      or otherwise act on the fact that the output data 
+      or otherwise act on the fact that the output data
       may be a subset of the anticipated output.
 </p>
 
@@ -386,9 +386,12 @@
       (but could signal them with a warning).
     </p>
 
-    <div class="note">Version labels are defined in [[[RDF12-CONCEPTS]]] section
-      <a data-cite="RDF12-CONCEPTS#defined-version-labels">2.1 Version Labels</a>.
-      Processors may treat unrecognized labels as an error or as a warning.
+    <div class="note">
+      <p>
+        Version labels are defined in [[[RDF12-CONCEPTS]]] section
+        <a data-cite="RDF12-CONCEPTS#defined-version-labels">Version Labels</a>.
+        Processors may treat unrecognized labels as an error or as a warning.
+      </p>
       <p>
         While `"1.1"` is an acceptable version label,
         its use in a `VERSION` or `@version` directive is discouraged,
@@ -416,7 +419,7 @@
       <a href="#sec-iri-references" class="sectionRef"></a>.</p>
 
     <p id="iri-a">
-      The token <a href="#cp-lowercase-a"><code>a</code></a> in the predicate position of a Turtle triple
+      The token <a href="#cp-lowercase-a"><code title="latin small letter A">a</code></a> in the predicate position of a Turtle triple
       represents the IRI <code>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</code> .
     </p>
 
@@ -451,9 +454,9 @@
 
     <ol>
       <li>Define a prefix label for the vocabulary IRI <code>http://www.perceive.net/schemas/relationship/</code>
-        as <code>somePrefix</code>
+        as <code>somePrefix</code></li>
       <li>Then write <code>somePrefix:enemyOf</code> which is equivalent to writing
-        <code>&lt;http://www.perceive.net/schemas/relationship/enemyOf></code></li>
+        <code>&lt;http://www.perceive.net/schemas/relationship/enemyOf&gt;</code></li>
     </ol>
 
     <p>This can be written using either the SPARQL-style syntax for prefix declarations:</p>
@@ -482,7 +485,7 @@
 
     <div class="note">
       <p>
-        <a>Prefixed names</a> are a superset of XML <a data-cite="XML-NAMES/#ns-qualnames">QNames</a>.
+        <a>Prefixed names</a> are a superset of XML <a data-cite="XML-NAMES#ns-qualnames">QNames</a>.
         They differ in that the local part of prefixed names may include:
       </p>
       <ul>
@@ -533,6 +536,7 @@
         The <a href="#grammar-production-sparqlPrefix"><code>PREFIX</code></a> and <a href="#grammar-production-sparqlBase"><code>BASE</code></a> are case-insensitive
         and can be written as <a href="#grammar-production-sparqlPrefix"><code>prefix</code></a> and <a href="#grammar-production-sparqlBase"><code>base</code></a>
         or as any blend of mixed case.
+      </p>
     </div>
   </section>
 
@@ -607,7 +611,7 @@
           <a href="#cp-line-feed"><code title="line feed">LF</code></a>, nor
           <a href="#cp-carriage-return"><code title="carriage return">CR</code></a>
           characters.</li>
-        <li>Literals delimited by <a href="#cp-triple-apostrophe"><code>'''</code></a> cannot contain such a sequence.</li>        
+        <li>Literals delimited by <a href="#cp-triple-apostrophe"><code>'''</code></a> cannot contain such a sequence.</li>
         <li>Literals delimited by <a href="#cp-triple-quote"><code>"""</code></a> cannot contain such a sequence.</li>
       </ul>
 
@@ -814,30 +818,30 @@
     is a common idiom for representing a series of properties of a node.
   </p>
 
-        <pre class="example turtle" data-transform="updateExample" title="Abbreviated predicateObjectList">
-          <!--
-          PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+    <pre class="example turtle" data-transform="updateExample" title="Abbreviated predicateObjectList">
+      <!--
+      PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
-          [ foaf:name "Alice" ] foaf:knows [
-              foaf:name "Bob" ;
-              foaf:knows [
-                  foaf:name "Eve" ] ;
-              foaf:mbox <mailto:bob@example.com> ] .
-          -->
-        </pre>
-        <pre class="example turtle" data-transform="updateExample" title="Its corresponding simple triples">
-          <!--
-          _:a <http://xmlns.com/foaf/0.1/name> "Alice" .
-          _:a <http://xmlns.com/foaf/0.1/knows> _:b .
-          _:b <http://xmlns.com/foaf/0.1/name> "Bob" .
-          _:b <http://xmlns.com/foaf/0.1/knows> _:c .
-          _:c <http://xmlns.com/foaf/0.1/name> "Eve" .
-          _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:bob@example.com> .
-          -->
-        </pre>
+      [ foaf:name "Alice" ] foaf:knows [
+          foaf:name "Bob" ;
+          foaf:knows [
+              foaf:name "Eve" ] ;
+          foaf:mbox <mailto:bob@example.com> ] .
+      -->
+    </pre>
+    <pre class="example turtle" data-transform="updateExample" title="Its corresponding simple triples">
+      <!--
+      _:a <http://xmlns.com/foaf/0.1/name> "Alice" .
+      _:a <http://xmlns.com/foaf/0.1/knows> _:b .
+      _:b <http://xmlns.com/foaf/0.1/name> "Bob" .
+      _:b <http://xmlns.com/foaf/0.1/knows> _:c .
+      _:c <http://xmlns.com/foaf/0.1/name> "Eve" .
+      _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:bob@example.com> .
+      -->
+    </pre>
 
   </section>
-    <section id="collections">
+  <section id="collections">
     <h3>Collections</h3>
 
     <p>
@@ -976,8 +980,9 @@
       -->
     </pre>
 
-    <!-- sorry, I'm unsure how to refer to a specific example with a hyperlink -->
-    For instance, the syntactic sugar of the above example is equivalent to:
+    <p>
+      The syntactic sugar of the above example is equivalent to:
+    </p>
     <pre id="ex-reified-triple-with-reifier-expanded"
          class="example turtle" data-transform="updateExample"
          title="Reified Triple expanded to Triple Term">
@@ -1050,7 +1055,7 @@
       </p>
 
       <p class="note">The annotation syntax is a syntactic shortcut in Turtle.
-        The RDF Abstract Syntax [[RDF11-CONCEPTS]] does not
+        The RDF Abstract Syntax [[RDF12-CONCEPTS]] does not
         distinguish how the triples were written.</p>
 
       <pre id="ex-annotated-triple"
@@ -1266,8 +1271,8 @@
     -->
   </pre>
 
-  <p>is syntactic sugar for (noting that the 
-    <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank nodes</a> 
+  <p>is syntactic sugar for (noting that the
+    <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank nodes</a>
     <code>b0</code>, <code>b1</code>, and <code>b2</code>
     do not occur anywhere else in the RDF graph):</p>
 
@@ -1319,7 +1324,7 @@
   </pre>
 </section>
 
-<section  id="sec-diff-sparql" class="informative">
+<section id="sec-diff-sparql" class="informative">
   <h3>Turtle compared to SPARQL</h3>
 
   <p>The [[[SPARQL12-QUERY]]]
@@ -1339,11 +1344,11 @@
       In SPARQL, they are only allowed in the
       <a data-cite="SPARQL12-QUERY#rPrologue">Prologue</a>
       (at the start of the SPARQL query).</li>
-    <li>SPARQL uses case insensitive keywords, except for <a href="#cp-lowercase-a"><code title="latin small letter A">a</code></a>.
-      Turtle's <code>@prefix</code> and <code>@base</code> declarations are case sensitive,
-      the SPARQL derived <a href="#grammar-production-sparqlPrefix"><code>PREFIX</code></a> and <a href="#grammar-production-sparqlBase"><code>BASE</code></a> are case insensitive.</li>
-    <li><code>true</code> and <code>false</code> are case insensitive in SPARQL
-      and case sensitive in Turtle.
+    <li>SPARQL uses case-insensitive keywords, except for <a href="#cp-lowercase-a"><code title="latin small letter A">a</code></a>.
+      Turtle's <code>@prefix</code> and <code>@base</code> declarations are case-sensitive,
+      the SPARQL derived <a href="#grammar-production-sparqlPrefix"><code>PREFIX</code></a> and <a href="#grammar-production-sparqlBase"><code>BASE</code></a> are case-insensitive.</li>
+    <li><code>true</code> and <code>false</code> are case-insensitive in SPARQL
+      and case-sensitive in Turtle.
       <code>TrUe</code> is not a valid boolean value in Turtle.</li>
   </ol>
 
@@ -1400,9 +1405,9 @@
   <p>A <a>Turtle document</a> is an <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a>
     encoded in UTF-8 [[!RFC3629]].
     Only <a data-cite="I18N-GLOSSARY#dfn-scalar-value" class="lint-ignore">Unicode scalar values</a>,
-    in the ranges <code class="codepoint">U+0000</code> to <code class="codepoint">U+D7FF</code> 
+    in the ranges <code class="codepoint">U+0000</code> to <code class="codepoint">U+D7FF</code>
     and <code class="codepoint">U+E000</code> to <code class="codepoint">U+10FFFF</code>,
-    are allowed. This excludes 
+    are allowed. This excludes
     <a data-cite="I18N-GLOSSARY#dfn-surrogate" class="lint-ignore">surrogate code points</a>,
     range <code class="codepoint">U+D800</code> to <code class="codepoint">U+DFFF</code>.
   </p>
@@ -1508,7 +1513,7 @@
           ../../rdf11/rdf-turtle/index.html#turtle-syntax-bad-numeric-escape-10">
           A <a>numeric escape sequence</a> MUST NOT produce a code point value
           in the range <code class="codepoint">U+D800</code> to <code class="codepoint">U+DFFF</code>,
-          which is the range for 
+          which is the range for
           Unicode <a data-cite="I18N-GLOSSARY#dfn-surrogate" class="lint-ignore">surrogates</a>.
         </p>
         <table id="tab-uchar" class="data">
@@ -1614,7 +1619,7 @@
         </table>
       </li>
 
-      <li> 
+      <li>
         <p id="reserved-char-tests" data-tests="
           ../../rdf11/rdf-turtle/index.html#reserved_escaped_localName">
           A <dfn>reserved character escape sequence</dfn> consists of a
@@ -1676,7 +1681,7 @@
         are substituted for the escape sequence.
       </li>
       <li>
-        Scanning of the sequence of Unicode code points continues from the code point 
+        Scanning of the sequence of Unicode code points continues from the code point
         immediately following the substituted escape sequence.
       </li>
     </ol>
@@ -1715,7 +1720,7 @@
         </tr>
       </tbody>
     </table>
-      
+
 
     <p class="note">%-encoded sequences are in the
       <a href="#grammar-production-IRIREF">character range for IRIs</a>
@@ -1745,7 +1750,7 @@
           Keywords in single quotes
           ('<code class="grammar-literal">@base</code>',
           '<code class="grammar-literal">@prefix</code>',
-          '<code class="grammar-version">@version</code>',
+          '<code class="grammar-literal">@version</code>',
           '<code class="grammar-literal">a</code>',
           '<code class="grammar-literal">true</code>', and
           '<code class="grammar-literal">false</code>')
@@ -1759,7 +1764,7 @@
         <li>
           Escape sequences <a href="#grammar-production-UCHAR"><code>UCHAR</code></a>
           and <a href="#grammar-production-ECHAR"><code>ECHAR</code></a>
-          are case sensitive.
+          are case-sensitive.
         </li>
         <li>
           When tokenizing the input and choosing grammar rules, the longest match is chosen.
@@ -1888,7 +1893,7 @@
         </tr>
         <tr id="cp-less-than">
           <td><code class="codepoint">U+003C</code></td>
-          <td><code title="less than sign">&lt;</code></td>
+          <td><code title="less-than sign">&lt;</code></td>
           <td>Less-than sign</td>
         </tr>
         <tr id="cp-greater-than">
@@ -1939,7 +1944,7 @@
         <tr id="cp-pipe">
           <td><code class="codepoint">U+007C</code></td>
           <td><code title="vertical line">|</code></td>
-          <td>vertical line</td>
+          <td>Vertical line</td>
         </tr>
         <tr id="cp-tilde">
           <td><code class="codepoint">U+007E</code></td>
@@ -1965,14 +1970,14 @@
     </table>
 
     <p>Other short terminal literal strings are composed of specific sequences of Unicode characters:</p>
-  
+
     <dl>
       <dt id="cp-space"><code title="space">space</code></dt>
       <dd><code class="codepoint">U+0020</code></dd>
       <dt id="cp-triple-quote"><code>"""</code></dt>
       <dd>three concatenated quotation mark characters, each having the code point <code class="codepoint">U+0022</code></dd>
       <dt id="cp-triple-apostrophe"><code>'''</code></dt>
-      <dd>three concatenated apostrophes characters, each having the code point <code class="codepoint">U+0027</code></dd>
+      <dd>three concatenated apostrophe characters, each having the code point <code class="codepoint">U+0027</code></dd>
       <dt id="cp-double-lt"><code>&lt;&lt;</code></dt>
       <dd>two concatenated less-than sign characters, each having the code point <code class="codepoint">U+003C</code></dd>
       <dt id="cp-double-gt"><code>&gt;&gt;</code></dt>
@@ -1987,7 +1992,7 @@
       <dd>two concatenated circumflex accent characters, each having the code point <code class="codepoint">U+005E</code></dd>
       <dt id="cp-curly-pipe"><code>{|</code></dt>
       <dd><code title="left curly bracket">{</code> (left curly bracket, code point <code class="codepoint">U+007B</code>) followed by
-        <code title="vertical line">|</code> (vertical line, code point  <code class="codepoint">U+007C</code>)</dd>
+        <code title="vertical line">|</code> (vertical line, code point <code class="codepoint">U+007C</code>)</dd>
       <dt id="cp-pipe-curly"><code>|}</code></dt>
       <dd><code title="vertical line">|</code> (vertical line, code point <code class="codepoint">U+007C</code>) followed by
         <code title="right curly bracket">}</code> (right curly bracket, code point <code class="codepoint">U+007D</code>)</dd>
@@ -2070,14 +2075,14 @@
         <a href="#grammar-production-rtSubject"><code>rtSubject</code></a>,
         <a href="#grammar-production-ttSubject"><code>ttSubject</code></a>,
         <a href="#grammar-production-blankNodePropertyList"><code>blankNodePropertyList</code></a>,
-        <a href="#grammar-production-collection"><code>collection</code></a>,and
+        <a href="#grammar-production-collection"><code>collection</code></a>, and
         <a href="#grammar-production-annotationBlock"><code>annotationBlock</code></a>
          productions.</li>
 
       <li id="curPredicate"><a data-cite="RDF12-CONCEPTS#dfn-rdf-term">RDF Term</a> |curPredicate|
         — The |curPredicate| is bound to
         the <a href="#grammar-production-verb"><code>verb</code></a> production.
-        If token matched was <a href="#cp-lowercase-a"><code title="latin small letter A">a</code></a>,
+        If the token matched was <a href="#cp-lowercase-a"><code title="latin small letter A">a</code></a>,
         |curPredicate| is bound to the IRI
         <code>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</code>.
         <!--
@@ -2096,10 +2101,10 @@
       <li id="curTripleTerm"><a data-cite="RDF12-CONCEPTS#dfn-triple-term">Triple term</a> |curTripleTerm| —
         The |curTripleTerm| is set in the <a href="#annotation">Annotations</a> constructor.
       </li>
-      <li id="curVersion">`xsd:string` |curVersion| –
+      <li id="curVersion">`xsd:string` |curVersion| —
         The RDF version used for parsing the document into <a data-cite="RDF12-CONCEPTS#dfn-rdf-triple">Triples</a>.
         If specified as part of a <a href="#sec-mediaReg">Media Type</a>, the default value for |curVersion| is taken from the `version` parameter.
-        Acceptable values for |curVersion| are defined in <a data-cite="RDF12-CONCEPTS#defined-version-labels">2.1 Version Labels</a> in [[RDF12-CONCEPTS]].
+        Acceptable values for |curVersion| are defined in <a data-cite="RDF12-CONCEPTS#defined-version-labels">Version Labels</a> in [[RDF12-CONCEPTS]].
         The version announcement is only a hint;
         this specification does not mandate any parser behavior based on |curVersion|,
         but a parser MAY signal an error or a warning
@@ -2112,7 +2117,7 @@
       using language such as "records the |curSubject| and |curPredicate|."</p>
   </section>
 
-  <section  id="sec-parsing-terms">
+  <section id="sec-parsing-terms">
     <h3>RDF Term Constructors</h3>
 
     <p>This table maps productions and lexical tokens to <a data-cite="RDF12-CONCEPTS#dfn-rdf-term">RDF terms</a>
@@ -2124,21 +2129,21 @@
         <tr><th>                                                                       production               </th><th>                                                                                       type            </th><th>procedure</th></tr>
       </thead>
       <tbody>
-      <tr id="handle-IRIREF"                          ><td            ><a class="type IRI"          href="#grammar-production-IRIREF"                          >IRIREF                          </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-iri"         >IRI          </a></td><td>The characters between <a href="#cp-less-than"><code title="less-than sign">&lt;</code></a> and <a href="#cp-greater-than"><code title="greater-than sign">&gt;</code></a> are taken, with the <a data-lt="numeric escape sequence">numeric escape sequences</a> unescaped, to form the IRI. <a data-cite="RDF12-CONCEPTS#dfn-relative-iri">Relative IRI reference</a> resolution is performed per <a href="#sec-iri-references" class="sectionRef">Section 6.3</a>. The resulting IRI MUST comply with the <a data-cite="RFC3987#section-2.2">syntactic restrictions</a> of generic IRI syntax, and SHOULD conform to <a data-cite="RFC3986#section-3.3">section 3.3</a> of [[RFC3986]] and comply with any narrower restrictions imposed by the corresponding IRI scheme specification.</td></tr>
+      <tr id="handle-IRIREF"                          ><td            ><a class="type IRI"          href="#grammar-production-IRIREF"                          >IRIREF                          </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-iri"         >IRI          </a></td><td>The characters between <a href="#cp-less-than"><code title="less-than sign">&lt;</code></a> and <a href="#cp-greater-than"><code title="greater-than sign">&gt;</code></a> are taken, with the <a data-lt="numeric escape sequence">numeric escape sequences</a> unescaped, to form the IRI. <a data-cite="RDF12-CONCEPTS#dfn-relative-iri">Relative IRI reference</a> resolution is performed per <a href="#sec-iri-references" class="sectionRef"></a>. The resulting IRI MUST comply with the <a data-cite="RFC3987#section-2.2">syntactic restrictions</a> of generic IRI syntax, and SHOULD conform to <a data-cite="RFC3986#section-3.3">section 3.3</a> of [[RFC3986]] and comply with any narrower restrictions imposed by the corresponding IRI scheme specification.</td></tr>
       <tr id="handle-PNAME_NS"                        ><td rowspan="2"><a class="type string"       href="#grammar-production-PNAME_NS"                        >PNAME_NS                        </a></td><td><a href="#prefix"                             >prefix       </a></td><td>When used in a <a href="#grammar-production-prefixID"><code>prefixID</code></a> or <a href="#grammar-production-sparqlPrefix"><code>sparqlPrefix</code></a> production, the <code>prefix</code> is the potentially empty <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> matching the first argument of the rule is a key into the <a href="#namespaces">namespaces map</a> into which the expanded second argument is stored for future lookup.</td></tr>
       <tr id="handle-PNAME_NS2"                       >                                                                                                                       <td style="text-align: center"><a data-cite="RDF12-CONCEPTS#dfn-iri"         >IRI          </a></td><td>When used in a <a href="#grammar-production-PrefixedName"><code>PrefixedName</code></a> production; the <a href="#namespaces">namespaces map</a> MUST have a corresponding <code>namespace</code>, which forms the <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> of the IRI. The resulting IRI MUST comply with the <a data-cite="RFC3987#section-2.2">syntactic restrictions</a> of generic IRI syntax, and SHOULD comply with any narrower restrictions imposed by the corresponding IRI scheme specification.</td></tr>
-      <tr id="handle-PNAME_LN"                        ><td            ><a class="type IRI"          href="#grammar-production-PNAME_LN"                        >PNAME_LN                        </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-iri"         >IRI          </a></td><td>A potentially empty <a href="#prefix">prefix</a> is identified by the first sequence, <a href="#grammar-production-PNAME_NS"><code>PNAME_NS</code></a>. The <a href="#namespaces">namespaces map</a> <em class="rfc2119">MUST</em> have a corresponding <code>namespace</code>. The <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> of the IRI is formed by unescaping the <a data-lt="reserved character escape sequence">reserved characters</a> in the second argument, <a href="#grammar-production-PN_LOCAL"><code>PN_LOCAL</code></a>, and concatenating this onto the <code>namespace</code>. The resulting IRI MUST comply with the <a data-cite="RFC3987#section-2.2">syntactic restrictions</a> of generic IRI syntax, and SHOULD comply with any narrower restrictions imposed by the corresponding IRI scheme specification.</td></tr>
+      <tr id="handle-PNAME_LN"                        ><td            ><a class="type IRI"          href="#grammar-production-PNAME_LN"                        >PNAME_LN                        </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-iri"         >IRI          </a></td><td>A potentially empty <a href="#prefix">prefix</a> is identified by the first sequence, <a href="#grammar-production-PNAME_NS"><code>PNAME_NS</code></a>. The <a href="#namespaces">namespaces map</a> MUST have a corresponding <code>namespace</code>. The <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> of the IRI is formed by unescaping the <a data-lt="reserved character escape sequence">reserved characters</a> in the second argument, <a href="#grammar-production-PN_LOCAL"><code>PN_LOCAL</code></a>, and concatenating this onto the <code>namespace</code>. The resulting IRI MUST comply with the <a data-cite="RFC3987#section-2.2">syntactic restrictions</a> of generic IRI syntax, and SHOULD comply with any narrower restrictions imposed by the corresponding IRI scheme specification.</td></tr>
       <tr id="handle-VersionSpecifier"                ><td            ><a class="type literal"      href="#grammar-production-VersionSpecifier"                >VersionSpecifier                </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-rdf-literal"     >literal     </a></td><td>The |curVersion| is taken from a literal using the matched <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> lexical form and `xsd:string` datatype.</td></tr>
       <tr id="handle-STRING_LITERAL_SINGLE_QUOTE"     ><td            ><a class="type lexicalForm"  href="#grammar-production-STRING_LITERAL_SINGLE_QUOTE"     >STRING_LITERAL_SINGLE_QUOTE     </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-lexical-form">lexical form </a></td><td>The characters between the outermost <a href="#cp-apostrophe"><code title="apostrophe">'</code></a>s are taken, after <a data-lt="numeric escape sequence">numeric</a> and <a data-lt="string escape sequence">string</a> escape sequences are replaced with the characters that they represent, to form the <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> of a lexical form.</td></tr>
       <tr id="handle-STRING_LITERAL_QUOTE"            ><td            ><a class="type lexicalForm"  href="#grammar-production-STRING_LITERAL_QUOTE"            >STRING_LITERAL_QUOTE            </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-lexical-form">lexical form </a></td><td>The characters between the outermost <a href="#cp-quotation-mark"><code title="quotation mark">&quot;</code></a>s are taken, with <a data-lt="numeric escape sequence">numeric</a> and <a data-lt="string escape sequence">string</a> escape sequences unescaped, to form the <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> of a lexical form.</td></tr>
       <tr id="handle-STRING_LITERAL_LONG_SINGLE_QUOTE"><td            ><a class="type lexicalForm"  href="#grammar-production-STRING_LITERAL_LONG_SINGLE_QUOTE">STRING_LITERAL_LONG_SINGLE_QUOTE</a></td><td><a data-cite="RDF12-CONCEPTS#dfn-lexical-form">lexical form </a></td><td>The characters between the outermost <a href="#cp-triple-apostrophe"><code>'''</code></a>s are taken, with <a data-lt="numeric escape sequence">numeric</a> and <a data-lt="string escape sequence">string</a> escape sequences unescaped, to form the <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> of a lexical form.</td></tr>
-      <tr id="handle-STRING_LITERAL_LONG_QUOTE"       ><td            ><a class="type lexicalForm"  href="#grammar-production-STRING_LITERAL_LONG_QUOTE"       >STRING_LITERAL_LONG_QUOTE       </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-lexical-form">lexical form </a></td><td>The characters between the outermost <a href="#cp-triple-quote"><code>"""</code></a>s are taken, after <a data-lt="numeric escape sequence">numeric</a> and <a href="#dfn-string-escape-sequence">string</a> escape sequences are replaced with the characters that they represent, to form the <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> of a lexical form.</td></tr>
+      <tr id="handle-STRING_LITERAL_LONG_QUOTE"       ><td            ><a class="type lexicalForm"  href="#grammar-production-STRING_LITERAL_LONG_QUOTE"       >STRING_LITERAL_LONG_QUOTE       </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-lexical-form">lexical form </a></td><td>The characters between the outermost <a href="#cp-triple-quote"><code>"""</code></a>s are taken, after <a data-lt="numeric escape sequence">numeric</a> and <a data-lt="string escape sequence">string</a> escape sequences are replaced with the characters that they represent, to form the <a data-cite="RDF12-CONCEPTS#dfn-rdf-string">RDF string</a> of a lexical form.</td></tr>
       <tr id="handle-LANG_DIR"                        ><td            ><a class="type langDir"      href="#grammar-production-LANG_DIR"                        >LANG_DIR                        </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-language-tag">language tag </a></td><td>The characters following the <a href="#cp-at-sign"><code title="at sign">@</code></a> form the <a data-cite="RDF12-CONCEPTS#dfn-language-tag">language tag</a> and optionally the <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>, if the matched characters include <a href="#cp-hyphen-hyphen" style="white-space: nowrap"><code>--</code></a>. The <a data-cite="RDF12-CONCEPTS#dfn-language-tag">language tag</a> MUST be well-formed according to <a data-cite="bcp47#section-2.2.9">section 2.2.9</a> of [[!BCP47]]. If present, the <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a> MUST be either `ltr` or `rtl`.</td></tr>
-      <tr id="handle-RDFLiteral"                      ><td            ><a class="type literal"      href="#grammar-production-RDFLiteral"                      >RDFLiteral                      </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-rdf-literal"      >literal      </a></td><td>The literal has a lexical form of the first rule argument, <a href="#grammar-production-String"><code>String</code></a>. If the <code>'^^' iri</code> rule is matched, the <a data-cite="RDF12-CONCEPTS#dfn-datatype-iri">datatype IRI</a> is derived from the <code>iri</code>, and the literal has no language tag. If the <a href="#grammar-production-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a> rule is matched, the <a data-cite="RDF12-CONCEPTS#dfn-language-tag">language tag</a> and <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a> are taken from <a href=#handle-LANG_DIR class="type langDir"><code>LANG_DIR</code></a>. If there is no <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>, the datatype is <code>rdf:langString</code>. If there is a <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>, the datatype is <code>rdf:dirLangString</code>. If neither matched, the datatype is <code>xsd:string</code>, and the literal has no language tag.</td></tr>
+      <tr id="handle-RDFLiteral"                      ><td            ><a class="type literal"      href="#grammar-production-RDFLiteral"                      >RDFLiteral                      </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-rdf-literal"      >literal      </a></td><td>The literal has a lexical form of the first rule argument, <a href="#grammar-production-String"><code>String</code></a>. If the <code>'^^' iri</code> rule is matched, the <a data-cite="RDF12-CONCEPTS#dfn-datatype-iri">datatype IRI</a> is derived from the <code>iri</code>, and the literal has no language tag. If the <a href="#grammar-production-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a> rule is matched, the <a data-cite="RDF12-CONCEPTS#dfn-language-tag">language tag</a> and <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a> are taken from <a href="#handle-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a>. If there is no <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>, the datatype is <code>rdf:langString</code>. If there is an <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>, the datatype is <code>rdf:dirLangString</code>. If neither matched, the datatype is <code>xsd:string</code>, and the literal has no language tag.</td></tr>
       <tr id="handle-INTEGER"                         ><td            ><a class="type integer"      href="#grammar-production-INTEGER"                         >INTEGER                         </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-rdf-literal"      >literal      </a></td><td>The literal has a lexical form of the input string, and a datatype of <code>xsd:integer</code>.</td></tr>
       <tr id="handle-DECIMAL"                         ><td            ><a class="type decimal"      href="#grammar-production-DECIMAL"                         >DECIMAL                         </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-rdf-literal"      >literal      </a></td><td>The literal has a lexical form of the input string, and a datatype of <code>xsd:decimal</code>.</td></tr>
       <tr id="handle-DOUBLE"                          ><td            ><a class="type double"       href="#grammar-production-DOUBLE"                          >DOUBLE                          </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-rdf-literal"      >literal      </a></td><td>The literal has a lexical form of the input string, and a datatype of <code>xsd:double</code>.</td></tr>
-      <tr id="handle-BooleanLiteral"                  ><td            ><a class="type boolean"      href="#grammar-production-BooleanLiteral"                  >BooleanLiteral                  </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-rdf-literal"      >literal      </a></td><td>The literal has a lexical form of the <code>true</code> or <code>false</code>, depending on which matched the input, and a datatype of <code>xsd:boolean</code>.</td></tr>
+      <tr id="handle-BooleanLiteral"                  ><td            ><a class="type boolean"      href="#grammar-production-BooleanLiteral"                  >BooleanLiteral                  </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-rdf-literal"      >literal      </a></td><td>The literal has a lexical form of <code>true</code> or <code>false</code>, depending on which matched the input, and a datatype of <code>xsd:boolean</code>.</td></tr>
       <tr id="handle-BLANK_NODE_LABEL"                ><td            ><a class="type bNode"        href="#grammar-production-BLANK_NODE_LABEL"                >BLANK_NODE_LABEL                </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-blank-node"   >blank node   </a></td><td>The string matching the second argument, <a href="#grammar-production-PN_LOCAL"><code>PN_LOCAL</code></a>, is a key in <a href="#bnodeLabels">bnodeLabels</a>. If there is no corresponding <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank node</a> in the map, one is allocated.</td></tr>
       <tr id="handle-ANON"                            ><td            ><a class="type bNode"        href="#grammar-production-ANON"                            >ANON                            </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-blank-node"   >blank node   </a></td><td>A blank node is generated.</td></tr>
       <tr id="handle-blankNodePropertyList"           ><td            ><a class="type bNode"        href="#grammar-production-blankNodePropertyList"           >blankNodePropertyList           </a></td><td><a data-cite="RDF12-CONCEPTS#dfn-blank-node"   >blank node   </a></td><td>A blank node is generated. Note the rules for <code>blankNodePropertyList</code> in the next section.</td></tr>
@@ -2193,7 +2198,7 @@
     <h3>RDF Triples Constructors</h3>
 
     <p>
-      A <a>Turtle document</a> defines an <a data-cite="RDF12-CONCEPTS#dfn-rdf-graph">RDF graph</a> composed of set of <a data-cite="RDF12-CONCEPTS#dfn-rdf-triple">RDF triple</a>s.
+      A <a>Turtle document</a> defines an <a data-cite="RDF12-CONCEPTS#dfn-rdf-graph">RDF graph</a> composed of a set of <a data-cite="RDF12-CONCEPTS#dfn-rdf-triple">RDF triple</a>s.
       The <a href="#grammar-production-subject"><code>subject</code></a> production sets the |curSubject|.
       The <a href="#grammar-production-verb"><code>verb</code></a> production sets the |curPredicate|.
       The <a href="#grammar-production-object"><code>object</code></a> and <a href="#grammar-production-ttObject"><code>ttObject</code></a> productions set the |curObject|.
@@ -2298,13 +2303,13 @@
       Beginning the <a href="#grammar-production-annotationBlock"><code>annotationBlock</code></a> production records the |curTripleTerm|.
       If the |curReifier| is not set, then it is assigned a fresh RDF <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank node</a>
       and the production yields the RDF triple |curReifier| <code>rdf:reifies</code> |curTripleTerm|.
-      The |curSubject| is taken from the |curReifier|
+      The |curSubject| is taken from the |curReifier|.
       Finishing the <a href="#grammar-production-annotationBlock"><code>annotationBlock</code></a> production
       clears the value of the |curReifier|
       and restores the |curTripleTerm|.</p>
     <p class="note">If the |curReifier| was already set, the
       reifying triple |curReifier| <code>rdf:reifies</code> |curTripleTerm|
-      was emitted in <a href="#reifiers"></a>.</p>
+      was emitted in <a href="#reifier"></a>.</p>
 
     <h4 id="propertyList" style="padding-bottom:0; margin-bottom:0;"><span>Property Lists</span></h4>
 
@@ -2337,7 +2342,7 @@
       Beginning the <a href="#grammar-production-collection"><code>collection</code></a> production records the |curSubject| and |curPredicate|.
       Each <a href="#grammar-production-object"><code>object</code></a> in the <a href="#grammar-production-collection"><code>collection</code></a> production has |curSubject| set to a novel <a data-cite="RDF12-CONCEPTS#dfn-blank-node">blank node</a> |B| and |curPredicate| set to <code>rdf:first</code>.
       For each object <var>object<sub>n</sub></var> after the first produces a triple:<span class="ntriple"><var>object<sub>n-1</sub></var> <code>rdf:rest</code> <var>object<sub>n</sub></var> .</span>
-      Finishing the <a href="#grammar-production-collection"><code>collection</code></a> production creates an additional triple <span class="ntriple"><code>curSubject rdf:rest rdf:nil</code> .</span> and restores the |curSubject| and |curPredicate|
+      Finishing the <a href="#grammar-production-collection"><code>collection</code></a> production creates an additional triple <span class="ntriple"><code>curSubject rdf:rest rdf:nil</code> .</span> and restores the |curSubject| and |curPredicate|.
       The node produced by matching <a href="#grammar-production-collection"><code>collection</code></a> is the first blank node |B| for non-empty lists and <code>rdf:nil</code> for empty lists.
     </p>
   </section>
@@ -2345,7 +2350,7 @@
   <section id="sec-parsing-example" class="informative">
     <h3>Parsing Example</h3>
 
-    <p>The following informative example shows the semantic actions performed when  parsing this Turtle document with an LALR(1) parser:</p>
+    <p>The following informative example shows the semantic actions performed when parsing this Turtle document with an LALR(1) parser:</p>
     <pre id="ex-parsing"
          class="example turtle" data-transform="updateExample"
          title="Example of parsing Turtle">
@@ -2431,7 +2436,7 @@
     <a href="#cp-less-than"><code title="less-than sign">&lt;</code></a> and
     <a href="#cp-greater-than"><code title="greater-than sign">&gt;</code></a> symbols
     do not need to be escaped inside of script tags. The character encoding of the embedded Turtle
-    will match the HTML documents encoding.</p>
+    will match the HTML document's encoding.</p>
 
   <section class="informative">
     <h3>XHTML</h3>
@@ -2455,7 +2460,7 @@
       -->
     </pre>
 
-    <p>When embedded in XHTML Turtle data blocks must be enclosed in CDATA sections. Those CDATA markers must be in Turtle comments. If the character sequence <code>]]></code> occurs in the document it must be escaped using strings escapes (<code>\u005D\u005D\u003E</code>). This will also make Turtle safe in polyglot documents served as both <code>text/html</code>
+    <p>When embedded in XHTML, Turtle data blocks must be enclosed in CDATA sections. Those CDATA markers must be in Turtle comments. If the character sequence <code>]]></code> occurs in the document it must be escaped using string escapes (<code>\u005D\u005D\u003E</code>). This will also make Turtle safe in polyglot documents served as both <code>text/html</code>
     and <code>application/xhtml+xml</code>. Failing to use CDATA sections or escape <code>]]></code> may result in a non well-formed XML document.</p>
   </section>
 
@@ -2471,7 +2476,7 @@
       <a href="#grammar-production-sparqlPrefix"><code>PREFIX</code></a> and <a href="#grammar-production-sparqlBase"><code>BASE</code></a> declarations in a Turtle data block
       are scoped to that data block and do not affect other data blocks.
       The HTML <code>lang</code> attribute or XHTML <code>xml:lang</code> attribute
-      have no effect on the parsing of the data blocks.
+      has no effect on the parsing of the data blocks.
       The base URI of the encapsulating HTML document provides a
       "Base URI Embedded in Content" per RFC3986 section 5.1.1.</p>
   </section>
@@ -2485,8 +2490,8 @@
     Authors publishing such information are advised to carefully
     consider the needs and use of publishing such information,
     as well as the applicable regulations for the regions where the data is
-    expected to be consumed and potentially revealed (e.g., 
-    <a href="https://gdpr.eu/">GDPR</a>, 
+    expected to be consumed and potentially revealed (e.g.,
+    <a href="https://gdpr.eu/">GDPR</a>,
     <a href="https://oag.ca.gov/privacy/ccpa">CCPA</a>,
     <a href="https://termly.io/resources/infographics/privacy-laws-around-the-world/">others</a>),
     particularly whether authorization measures are needed for access to the data.</p>
@@ -2498,16 +2503,16 @@
   <p>The <a href="#grammar-production-STRING_LITERAL_SINGLE_QUOTE"><code>STRING_LITERAL_SINGLE_QUOTE</code></a>,
     <a href="#grammar-production-STRING_LITERAL_QUOTE"><code>STRING_LITERAL_QUOTE</code></a>,
     <a href="#grammar-production-STRING_LITERAL_LONG_SINGLE_QUOTE"><code>STRING_LITERAL_LONG_SINGLE_QUOTE</code></a>, and
-    <a href="#grammar-production-STRING_LITERAL_LONG_QUOTE"><code>STRING_LITERAL_LONG_QUOTE</code></a>,
+    <a href="#grammar-production-STRING_LITERAL_LONG_QUOTE"><code>STRING_LITERAL_LONG_QUOTE</code></a>
     productions allow the use of unescaped control characters.
     Although this specification does not directly expose this content to an end user,
-    it might be presented through a user agent, which may cause the presented text to 
+    it might be presented through a user agent, which may cause the presented text to
     be obfuscated due to presentation of such characters.</p>
 
   <p>Turtle is a general-purpose assertion language;
     applications may evaluate given data to infer more assertions or to dereference <a data-cite="RDF12-CONCEPTS#dfn-iri">IRIs</a>,
     invoking the security considerations of the scheme for that IRI.
-    Note in particular, the privacy issues in [[RFC3023]] section 10 for HTTP IRIs.
+    Note in particular the privacy issues in [[RFC3023]] section 10 for HTTP IRIs.
     Data obtained from an inaccurate or malicious data source may lead to inaccurate or misleading conclusions,
     as well as the dereferencing of unintended IRIs.
     Care must be taken to align the trust in consulted resources with the sensitivity of
@@ -2606,7 +2611,7 @@
     <dd>
     <dl>
     <dt>Magic number(s):</dt>
-    <dd>Turtle documents may have the strings '@prefix' or '@base' (case sensitive) or the strings 'PREFIX' or 'BASE' (case insensitive) near the beginning of the document.</dd>
+    <dd>Turtle documents may have the strings '@prefix' or '@base' (case-sensitive) or the strings 'PREFIX' or 'BASE' (case-insensitive) near the beginning of the document.</dd>
     <dt>File extension(s):</dt>
     <dd>.ttl</dd>
     </dl>
@@ -2634,10 +2639,10 @@
       </p>
       <p>
         If the `profile` parameter is given by a client, a server should
-        return a document that honors all the profiles in the list 
+        return a document that honors all the profiles in the list
         that are recognized by the server.
         A server should not respond with an error solely based upon the profile value.
-      </p> 
+      </p>
       <p>
         If the `profile` parameter is given by a server, a client may choose to ignore it.
       </p>
@@ -2651,12 +2656,12 @@
 
     <div class="note">
       <p>
-        When used as a 
+        When used as a
         <a href="https://tools.ietf.org/html/rfc4288#section-4.3">media type parameter</a>
         [[RFC4288]] in an
         <a href="https://httpwg.org/specs/rfc7231.html#header.content-type">HTTP Content-Type header</a>
         or an
-        <a href="https://httpwg.org/specs/rfc7231.html#header.accept">HTTP Accept header</a> 
+        <a href="https://httpwg.org/specs/rfc7231.html#header.accept">HTTP Accept header</a>
         [[RFC7231]] the value of the `profile` parameter will need to be enclosed in quotes (ASCII `"`)
         if it contains special characters such as white space, including any space
         used to separate multiple profile URIs.
@@ -2688,7 +2693,7 @@
     <a href="https://www.w3.org/2001/sw/Europe/">Semantic Web Advanced Development Europe (SWAD-Europe)</a>
     project funded by the EU IST-7 programme IST-2001-34732 (2002-2004)
     and further development supported by the
-    <a href="https://www.bristol.ac.uk/ilrt/">Institute for Learning and Research Technology</a> at the  <a href="https://www.bristol.ac.uk/">University of Bristol</a>, UK (2002-Sep 2005).
+    <a href="https://www.bristol.ac.uk/ilrt/">Institute for Learning and Research Technology</a> at the <a href="https://www.bristol.ac.uk/">University of Bristol</a>, UK (2002-Sep 2005).
     </p>
 
     <p>Valuable contributions to this version were made by Gregg
@@ -2706,7 +2711,7 @@
 
     <div data-include="https://w3c.github.io/rdf-common/participants.html"></div>
 
-    <p class="ednote">Recognize members of the Task Force? Not an easy to find list of contributors.</p>
+    <p class="ednote">Recognize members of the Task Force? Not an easy-to-find list of contributors.</p>
   </section>
 
 </section>
@@ -2738,8 +2743,8 @@
     <li>Changes the `LANGTAG` terminal production to
       <a href="#grammar-production-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a> to include
       an optional <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>.</li>
-    <li>Clarify that 
-      <a data-cite="I18N-GLOSSARY#dfn-surrogate" class="lint-ignore">Unicode surrogates</a> 
+    <li>Clarify that
+      <a data-cite="I18N-GLOSSARY#dfn-surrogate" class="lint-ignore">Unicode surrogates</a>
       are not legal in Turtle documents, nor as the value of a Unicode escape sequence.</li>
     <li>Added <a href="#sec-version"></a> and parser
       state and productions to announce the RDF version
