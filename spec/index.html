@@ -1407,6 +1407,10 @@
     range <code class="codepoint">U+D800</code> to <code class="codepoint">U+DFFF</code>.
   </p>
 
+  <p id="utf8-bom">Documents SHOULD NOT start with a byte order mark (<code class="codepoint">U+FEFF</code>).
+    A parser MAY ignore a leading byte order mark before applying the grammar
+    (see <a href="https://www.rfc-editor.org/rfc/rfc3629.html#section-6">section 6 of RFC 3629</a>).</p>
+
   <section id="sec-grammar-ws">
     <h3>White Space</h3>
 
@@ -2732,6 +2736,7 @@
       and `STRING_LITERAL_SINGLE_QUOTE`.</li>
     <li>Separated <a href="#security"></a> from <a href="#sec-mediaReg"></a>
       and updated language.</li>
+    <li>Added <a href="#utf8-bom">guidance on the use of a leading UTF-8 byte order mark</a>.</li>
     <li>Added <a href="#triple-terms" class="sectionRef"></a>, <a href="#reifying-triples" class="sectionRef"></a>,
       and <a href="#annotation-syntax" class="sectionRef"></a>
       for representing <a data-cite="RDF12-CONCEPTS#dfn-triple-term">triple terms</a> in Turtle.</li>
